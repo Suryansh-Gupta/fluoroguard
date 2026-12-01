@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FluoroGuard: know when the water is safe again</title>
+  <meta name="description" content="FluoroGuard helps field workers in Rajasthan find unsafe wells, read fluoride with a phone, and know when a school's brick filter needs recharging.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top" aria-label="FluoroGuard home">Fluoro<span>Guard</span></a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#try">Try it</a></li>
+          <li><a href="#progress">Progress</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: the reference card is the signature element -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Know when the water is safe again.</h1>
+          <p class="lede">FluoroGuard helps field workers in Rajasthan find the wells most likely to be unsafe, read fluoride with a phone camera, and know when a school’s brick filter needs recharging.</p>
+          <p class="hero-links">
+            <a class="btn" href="#try">Try the tools</a>
+            <a class="text-link" href="#progress">See what we’ve built so far</a>
+          </p>
+        </div>
+
+        <figure class="card" aria-labelledby="card-cap">
+          <div class="card-top">
+            <span class="card-title">Fluoride reference card</span>
+            <span class="card-unit">mg/L as F</span>
+          </div>
+          <div class="card-body">
+            <div class="vial-wrap">
+              <div class="vial" id="vial" aria-hidden="true"></div>
+              <span class="vial-label">Sample</span>
+            </div>
+            <div>
+              <ol class="swatches" id="swatches" aria-label="Reference colours"></ol>
+              <p class="limit-note">Dashed outline: India’s 1.0 mg/L limit</p>
+            </div>
+          </div>
+          <label class="slider-label" for="fl">Fluoride in the sample: <output id="fl-out" for="fl">1.4</output> mg/L</label>
+          <input id="fl" type="range" min="0" max="2" step="0.1" value="1.4">
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+          <figcaption id="card-cap">Illustration of how the phone reader works. In the field, the app photographs a SPADNS test tube beside a printed card like this one and matches the colour. More fluoride means a paler sample.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="problem" aria-labelledby="problem-h">
+      <div class="wrap problem-grid">
+        <h2 id="problem-h">The filter isn’t the hard part. Knowing when it has stopped working is.</h2>
+        <div class="problem-text">
+          <p>In the Central Ground Water Board’s 2024 report on Rajasthan, 272 of 630 groundwater samples (43%) had fluoride above 1.5 mg/L. India’s acceptable limit for drinking water is 1.0 mg/L. Years of drinking water above that can cause dental and skeletal fluorosis.</p>
+          <p>Low-cost filters exist, including crushed brick coated with alum and lime. But a filter fails silently. Nobody can see fluoride, test kits are hard to read, and a school can’t tell when its filter is used up. FluoroGuard is the system around the filter that answers those questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 id="how-h">How it works</h2>
+        <p class="section-intro">Four parts, used in a loop. Each new reading makes the next decision better.</p>
+        <ol class="loop">
+          <li>
+            <h3>Find</h3>
+            <p>A risk score built from public test data ranks water sources by how likely they are to be unsafe. Every factor is shown, so a field worker can see why a well is ranked high.</p>
+          </li>
+          <li>
+            <h3>Read</h3>
+            <p>A phone photo of a standard colour-change test beside a printed card gives a fluoride reading in mg/L. It screens; a lab confirms anything unsafe.</p>
+          </li>
+          <li>
+            <h3>Track</h3>
+            <p>Litres treated × fluoride level = load on the filter. When the load nears the filter’s capacity, the field worker gets a recharge alert and can message the family or school.</p>
+          </li>
+          <li>
+            <h3>Verify</h3>
+            <p>Treated water has to pass a confirmed test before the case is closed. The result feeds back into the risk score.</p>
+          </li>
+        </ol>
+        <p class="novelty">The filter media already exist. What’s new is the decision system around them: which sources need treatment, whether a filter can handle that source, when to recharge, and whether the treated water is safe.</p>
+      </div>
+    </section>
+
+    <section class="try" id="try" aria-labelledby="try-h">
+      <div class="wrap">
+        <h2 id="try-h">Try it</h2>
+        <p class="section-intro">Working versions of two parts of the app. The numbers are examples you can change; our lab trials will replace them with measured values.</p>
+
+        <div class="tools">
+          <form class="tool" id="cap-tool" aria-labelledby="cap-h" onsubmit="return false">
+            <h3 id="cap-h">Capacity tracker</h3>
+            <p class="tool-note">When will this filter need recharging?</p>
+            <div class="fields">
+              <label>People drinking from it<input type="number" id="c-people" min="1" value="40"></label>
+              <label>Litres per person per day<input type="number" id="c-lpd" min="0.1" step="0.1" value="2"></label>
+              <label>Fluoride in the raw water (mg/L)<input type="number" id="c-f" min="0" step="0.1" value="3"></label>
+              <label>Litres treated since recharge<input type="number" id="c-done" min="0" value="600"></label>
+              <label>Filter capacity (mg of fluoride)
+                <input type="number" id="c-cap" min="1" value="4500">
+                <span class="hint">Example only. Our brick trial will measure the real value.</span>
+              </label>
+            </div>
+            <div class="result" aria-live="polite">
+              <p class="result-main" id="c-days"></p>
+              <div class="meter" aria-hidden="true"><span id="c-bar"></span></div>
+              <p class="result-detail" id="c-detail"></p>
+            </div>
+          </form>
+
+          <form class="tool" id="risk-tool" aria-labelledby="risk-h" onsubmit="return false">
+            <h3 id="risk-h">Risk score</h3>
+            <p class="tool-note">Which well should a field worker test first? Tick what’s true for a source.</p>
+            <fieldset>
+              <legend class="sr-only">Risk factors</legend>
+              <div id="risk-factors"></div>
+            </fieldset>
+            <div class="result" aria-live="polite">
+              <p class="result-main" id="r-score"></p>
+              <div class="meter meter-risk" aria-hidden="true"><span id="r-bar"></span></div>
+              <ul class="why" id="r-why"></ul>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress" id="progress" aria-labelledby="progress-h">
+      <div class="wrap progress-grid">
+        <div>
+          <h2 id="progress-h">Progress</h2>
+          <p class="section-intro">What we’ve finished and what’s next. We update this as work lands.</p>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <aside class="entries" aria-labelledby="entries-h">
+          <h3 id="entries-h">Competitions</h3>
+          <table>
+            <thead><tr><th scope="col">Competition</th><th scope="col">Focus</th><th scope="col">Status</th></tr></thead>
+            <tbody id="comp-rows"></tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <section class="places" aria-labelledby="places-h">
+      <div class="wrap">
+        <h2 id="places-h">One system, two places</h2>
+        <div class="places-grid">
+          <article>
+            <h3>Rajasthan, India</h3>
+            <dl>
+              <dt>Contaminant</dt><dd>Fluoride, limit 1.0 mg/L</dd>
+              <dt>Treatment</dt><dd>Alum- and lime-coated crushed brick, sitting on the family’s or school’s clay water pot (matka)</dd>
+              <dt>Who uses it</dt><dd>School staff and field workers, who send families recharge reminders</dd>
+            </dl>
+          </article>
+          <article>
+            <h3>Santa Clara County, California</h3>
+            <dl>
+              <dt>Contaminant</dt><dd>Nitrate, limit 10 mg/L as N</dd>
+              <dt>Treatment</dt><dd>Existing under-sink ion-exchange or RO units, or a replaceable resin cartridge</dd>
+              <dt>Who uses it</dt><dd>Private well owners, who are responsible for their own testing and treatment</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="team" aria-labelledby="team-h">
+      <div class="wrap team-grid">
+        <h2 id="team-h">Team</h2>
+        <div>
+          <p class="team-names">Suryansh, Rohan, Ritik, Anish K, Anish D, Advaith and Varsha, high school students in the San Francisco Bay Area.</p>
+          <p>We work with a school contact at Central Academy in Rajasthan and are in touch with local Lions Club and Rotary Club members.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>FluoroGuard is a student research project. Phone readings are screening only, and no water from our prototype filter is for drinking.</p>
+      <p class="sources">Sources: <a href="https://cgwb.gov.in/cgwbpnm/public/uploads/documents/1742295631592601065file.pdf">Central Ground Water Board, Rajasthan groundwater quality report</a>; <a href="https://consumerhelpline.gov.in/bis/IS10500-2012.pdf">BIS IS 10500:2012 drinking water standard</a>.</p>
+    </div>
+  </footer>
+
+  <script src="data/progress.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
